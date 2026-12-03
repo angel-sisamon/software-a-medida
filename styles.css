@@ -270,7 +270,7 @@ p { margin: 0 0 1em; }
 .field { margin-bottom: 18px; }
 .field label { display: block; font-weight: 650; font-size: .95rem; margin-bottom: .35rem; }
 .optional { font-weight: 400; color: var(--ink-soft); }
-.field input[type="text"], .field textarea {
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea {
   width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
   padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: var(--radius-sm); background: #fff;
   transition: border-color .15s, box-shadow .15s;
@@ -324,3 +324,12 @@ p { margin: 0 0 1em; }
 .legal-table th { width: 34%; background: var(--bg-alt); color: var(--ink); font-weight: 650; }
 .legal-table td { color: var(--ink-soft); }
 .todo { background: #fff4d6; padding: 0 .25em; border-radius: 4px; }
+
+/* Email + teléfono en dos columnas a partir de tablet */
+.field-row { display: grid; gap: 0 16px; }
+@media (min-width: 600px) { .field-row { grid-template-columns: 1fr 1fr; } }
+.field-hint { font-size: .85rem; color: var(--ink-soft); margin: .3rem 0 0; }
+.field-hint button {
+  font: inherit; color: var(--accent); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}

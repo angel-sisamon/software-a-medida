@@ -361,10 +361,20 @@
           <input id="empresa" name="empresa" type="text" autocomplete="organization">
         </div>
 
-        <div class="field">
-          <label for="contacto-dato">Email o teléfono <span aria-hidden="true">*</span></label>
-          <input id="contacto-dato" name="contacto" type="text" autocomplete="email" inputmode="email" required>
-          <p class="field-error" aria-live="polite"></p>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+              maxlength="254" placeholder="nombre@empresa.es" required>
+            <p class="field-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="telefono">Teléfono <span class="optional">(opcional)</span></label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel"
+              maxlength="20" placeholder="612 345 678">
+            <p class="field-error" aria-live="polite"></p>
+          </div>
         </div>
 
         <div class="field">
