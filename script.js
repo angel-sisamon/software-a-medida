@@ -124,7 +124,7 @@
     const p = parsePhone(raw.trim());
     if (!p || !p.es || p.national.length !== 9) return raw.trim();
     const n = p.national;
-    const prefix = /^\s*(\+|00)/.test(raw) ? '+34 ' : '';
+    const prefix = /^\s*\(?\s*(\+|00)/.test(raw) ? '+34 ' : '';
     return prefix + n.slice(0, 3) + ' ' + n.slice(3, 6) + ' ' + n.slice(6);
   };
 
