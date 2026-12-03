@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 64" width="292" height="64" role="img" aria-label="Sisa Software">
+  <title>Sisa Software</title>
+      <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+      <path d="M21 15c-5 0-6 3-6 7v5c0 3-2 5-5 5 3 0 5 2 5 5v5c0 4 1 7 6 7M43 15c5 0 6 3 6 7v5c0 3 2 5 5 5-3 0-5 2-5 5v5c0 4-1 7-6 7"
+        fill="none" stroke="#5FD3C3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="32" y="42" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="800" fill="#14213D">S</text>
+      <text x="78" y="42" font-family="'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="27" letter-spacing="-0.5" fill="#FFFFFF">
+        <tspan font-weight="800">Sisa</tspan><tspan font-weight="400" fill="#C4CBDA"> Software</tspan>
+      </text>
+</svg>

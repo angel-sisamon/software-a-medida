@@ -334,3 +334,29 @@ p { margin: 0 0 1em; }
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .legal-table td { overflow-wrap: anywhere; }
+
+/* ---------- Precios ---------- */
+.pricing-intro { max-width: 680px; color: var(--ink-soft); margin-bottom: 28px; }
+.pricing { display: grid; gap: 16px; }
+@media (min-width: 640px) { .pricing { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1040px) { .pricing { grid-template-columns: repeat(4, 1fr); } }
+.price-card {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; display: flex; flex-direction: column;
+}
+.price-card h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.price-card p { color: var(--ink-soft); font-size: .93rem; margin: 0; }
+.price-card .price {
+  color: var(--accent); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em;
+  margin: 0 0 .75rem; display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.price-card .price span { font-size: .8rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+.price-card-featured { border: 2px solid var(--accent); }
+.price-tag {
+  position: absolute; top: -11px; left: 18px; background: var(--accent); color: #fff !important;
+  font-size: .72rem !important; font-weight: 700; padding: 2px 10px; border-radius: 99px; letter-spacing: .03em;
+}
+.pricing-notes { margin-top: 32px; max-width: 780px; }
+.pricing-notes p { color: var(--ink-soft); }
+.pricing-notes strong { color: var(--ink); }
+.pricing-notes .small { font-size: .85rem; }
