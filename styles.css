@@ -384,3 +384,24 @@ p { margin: 0 0 1em; }
 /* Foto de perfil (400 × 400): cuadrada y sin ampliar por encima de su tamaño real */
 .about-photo img { width: 100%; max-width: 320px; aspect-ratio: 1 / 1; height: auto; box-shadow: var(--shadow); }
 @media (min-width: 900px) { .about-photo img { max-width: 100%; } }
+
+/* ---------- Botón flotante de WhatsApp ---------- */
+.whatsapp-btn {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 10px;
+  width: 56px; height: 56px; justify-content: center;
+  background: #25d366; color: #fff; border-radius: 999px; text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .22);
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.whatsapp-btn:hover { background: #1ebe5b; color: #fff; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, .26); }
+.whatsapp-btn svg { width: 28px; height: 28px; fill: currentColor; flex: none; }
+.whatsapp-label { display: none; font-weight: 650; font-size: .95rem; white-space: nowrap; }
+@media (min-width: 860px) {
+  .whatsapp-btn { right: 24px; bottom: 24px; width: auto; padding: 0 20px 0 16px; }
+  .whatsapp-label { display: inline; }
+}
+/* Espacio para que el botón no tape el final del pie en móvil */
+.site-footer { padding-bottom: 88px; }
+@media (min-width: 860px) { .site-footer { padding-bottom: 28px; } }
+@media print { .whatsapp-btn { display: none; } }
