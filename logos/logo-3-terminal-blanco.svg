@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" width="330" height="64" role="img" aria-label="Sisa Software">
-  <title>Sisa Software</title>
-      <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
-      <path d="M16 22l11 10-11 10" fill="none" stroke="#5FD3C3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="31" y="40" width="17" height="4.5" rx="2.25" fill="#14213D"/>
-      <text x="78" y="41" font-family="ui-monospace, 'Cascadia Code', Consolas, 'SF Mono', Menlo, monospace" font-size="25" fill="#FFFFFF">
-        <tspan font-weight="700">sisa</tspan><tspan fill="#5FD3C3">_</tspan><tspan fill="#C4CBDA">software</tspan>
-      </text>
-</svg>
