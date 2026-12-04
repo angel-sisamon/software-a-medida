@@ -212,7 +212,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Sobre mí ---------- */
 .about { display: grid; gap: 40px; }
-@media (min-width: 900px) { .about { grid-template-columns: 380px 1fr; gap: 64px; align-items: start; } }
+@media (min-width: 900px) { .about { grid-template-columns: 320px 1fr; gap: 64px; align-items: start; } }
 .about-photo img, .photo-placeholder { width: 100%; aspect-ratio: 6 / 7; border-radius: var(--radius); object-fit: cover; }
 .photo-placeholder {
   display: grid; place-items: center; text-align: center; color: var(--ink-soft); font-weight: 600;
@@ -380,3 +380,7 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   .brand-cli .cmd, .brand-cli .cursor { animation: none; }
 }
+
+/* Foto de perfil (400 × 400): cuadrada y sin ampliar por encima de su tamaño real */
+.about-photo img { width: 100%; max-width: 320px; aspect-ratio: 1 / 1; height: auto; box-shadow: var(--shadow); }
+@media (min-width: 900px) { .about-photo img { max-width: 100%; } }
