@@ -8,8 +8,23 @@
 
   /* ---------- Utilidades ---------- */
   const STORE_KEY = 'ondina-demo-v1';
-  const LANDING_URL = '../../index.html';
-  const CONTACT_URL = '../../index.html#contacto';
+  // Origen de la visita: viaja en los enlaces de vuelta a la web (sin cookies ni almacenamiento)
+  const TRACK = (() => {
+    const p = new URLSearchParams(location.search);
+    const clean = v => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    let ref = '';
+    try { const h = document.referrer ? new URL(document.referrer).hostname : ''; if (h && h !== location.hostname) ref = ['linkedin', 'instagram', 'facebook', 'whatsapp', 'google'].find(k => h.includes(k)) || clean(h.replace(/^www\./, '')); } catch (_) { /* sin referrer */ }
+    const q = new URLSearchParams();
+    q.set('origen', clean(p.get('origen') || p.get('utm_source')) || (p.has('gclid') ? 'google-ads' : p.has('fbclid') ? 'meta' : '') || ref || 'directo');
+    const campana = clean(p.get('campana') || p.get('utm_campaign'));
+    if (campana) q.set('campana', campana);
+    const demos = new Set((p.get('demos') || '').split(',').map(clean).filter(Boolean));
+    demos.add('reservas');
+    q.set('demos', [...demos].join(','));
+    return q.toString();
+  })();
+  const LANDING_URL = `../../index.html?${TRACK}`;
+  const CONTACT_URL = `../../index.html?${TRACK}#contacto`;
   const MIN = 6e4, HOUR = 36e5;
   const DAY_START = 540, DAY_END = 1230;      // 9:00 – 20:30
   const PX = 1.25;                            // píxeles por minuto en la agenda

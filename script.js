@@ -43,9 +43,57 @@
     revealTargets.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
 
+  // ---------- Origen de la visita (sin cookies ni almacenamiento) ----------
+  // Se lee del enlace (?origen=linkedin, utm_source, gclid, fbclid) o de la web de procedencia,
+  // y viaja en los enlaces hacia las demos y de vuelta. Nada se guarda en el navegador.
+  const params = new URLSearchParams(location.search);
+  const clean = (v) => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  const fromReferrer = () => {
+    let host = '';
+    try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (_) { /* sin referrer */ }
+    if (!host || host === location.hostname) return '';
+    const known = [['linkedin', 'linkedin'], ['lnkd.in', 'linkedin'], ['instagram', 'instagram'], ['facebook', 'facebook'],
+      ['fb.', 'facebook'], ['whatsapp', 'whatsapp'], ['t.co', 'x'], ['twitter', 'x'], ['google', 'google'], ['bing', 'bing']];
+    const hit = known.find(([k]) => host.includes(k));
+    return hit ? hit[1] : clean(host.replace(/^www\./, ''));
+  };
+  const origen = clean(params.get('origen') || params.get('utm_source'))
+    || (params.has('gclid') ? 'google-ads' : params.has('fbclid') ? 'meta' : '')
+    || fromReferrer() || 'directo';
+  const campana = clean(params.get('campana') || params.get('utm_campaign'));
+  const demosVistas = (params.get('demos') || '').split(',').map(clean).filter(Boolean);
+
+  // Lleva el origen a los enlaces de las demos
+  const carry = new URLSearchParams({ origen });
+  if (campana) carry.set('campana', campana);
+  if (demosVistas.length) carry.set('demos', demosVistas.join(','));
+  document.querySelectorAll('a[href^="demo/"]').forEach((a) => {
+    a.setAttribute('href', a.getAttribute('href').split('?')[0] + '?' + carry.toString());
+  });
+
+  // Incluye el origen en el mensaje de WhatsApp para saber de dónde viene
+  if (origen !== 'directo') {
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+      const [base, query] = a.href.split('?');
+      const text = new URLSearchParams(query || '').get('text');
+      if (text) a.href = `${base}?text=${encodeURIComponent(`${text} [ref: ${origen}${campana ? '/' + campana : ''}]`)}`;
+    });
+  }
+
   // ---------- Formulario de contacto ----------
   const form = document.getElementById('contact-form');
   if (!form) return;
+
+  // Campos ocultos con el origen: llegan en el email de Formspree
+  const addHidden = (name, value) => {
+    const input = document.createElement('input');
+    input.type = 'hidden'; input.name = name; input.value = value;
+    form.appendChild(input);
+    return input;
+  };
+  addHidden('origen', origen);
+  if (campana) addHidden('campana', campana);
+  addHidden('demos_vistas', demosVistas.length ? demosVistas.join(', ') : 'ninguna');
 
   const status = form.querySelector('.form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
