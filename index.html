@@ -28,7 +28,7 @@
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Cómo trabajo</a>
-      <a href="#demo">Demo</a>
+      <a href="#demo">Demos</a>
       <a href="#precios">Precios</a>
       <a href="#sobre-mi">Sobre mí</a>
       <a href="#faq">Preguntas</a>
@@ -236,44 +236,79 @@
     </div>
   </section>
 
-  <!-- ============ DEMO EN VIVO ============ -->
+  <!-- ============ DEMOS EN VIVO ============ -->
   <section class="section section-demo" id="demo" aria-labelledby="demo-title">
-    <div class="container demo-grid">
-      <div class="demo-copy">
-        <p class="eyebrow">Demo en vivo</p>
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">Demos en vivo</p>
         <h2 id="demo-title">Pruébalo tú mismo, sin registrarte</h2>
         <p class="section-lead">
-          Esta es una herramienta de registro horario, permisos y vacaciones como las que desarrollo para pymes.
-          Entra como empleado para fichar y pedir días, o como responsable para aprobarlos y descargar el informe para la Inspección de Trabajo.
+          Dos herramientas como las que desarrollo para pymes, funcionando de verdad con datos ficticios.
+          Entra, toca lo que quieras y mira el resultado desde los dos lados: el de tu equipo o tus clientes, y el tuyo.
         </p>
-        <ul class="demo-points">
-          <li>Fichaje de entrada, pausas y salida desde el móvil o el ordenador</li>
-          <li>Solicitud y aprobación de vacaciones y permisos</li>
-          <li>Calendario del equipo e informe mensual en Excel</li>
-        </ul>
-        <a class="btn btn-primary" href="demo/registro-horario/">Entrar en la demo <span aria-hidden="true">→</span></a>
-        <p class="demo-note">Empresa y datos ficticios · Funciona en el móvil</p>
-      </div>
+      </header>
 
-      <a class="demo-preview" href="demo/registro-horario/" aria-label="Abrir la demo de registro horario">
-        <div class="browser" aria-hidden="true">
-          <div class="browser-bar"><i></i><i></i><i></i><span>norvalia · portal del empleado</span></div>
-          <div class="browser-body">
-            <div class="mock-side"><b></b><em class="on"></em><em></em><em></em></div>
-            <div class="mock-main">
-              <div class="mock-clock">
-                <small>Jueves, 12 de marzo</small>
-                <strong>11:24:07</strong>
-                <span class="mock-pill">Trabajando</span>
-                <span class="mock-btns"><i></i><i class="red"></i></span>
+      <div class="demos">
+        <article class="demo-card">
+          <a class="demo-preview" href="demo/registro-horario/" tabindex="-1" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>norvalia · portal del empleado</span></div>
+              <div class="browser-body">
+                <div class="mock-side"><b></b><em class="on"></em><em></em><em></em></div>
+                <div class="mock-main">
+                  <div class="mock-clock">
+                    <small>Jueves, 12 de marzo</small>
+                    <strong>11:24:07</strong>
+                    <span class="mock-pill">Trabajando</span>
+                    <span class="mock-btns"><i></i><i class="red"></i></span>
+                  </div>
+                  <div class="mock-stats"><span><small>Hoy</small>3 h 12 min</span><span><small>Semana</small>27:40</span><span><small>Vacaciones</small>4 días</span></div>
+                </div>
               </div>
-              <div class="mock-stats"><span><small>Hoy</small>3 h 12 min</span><span><small>Semana</small>27:40</span><span><small>Vacaciones</small>4 días</span></div>
-              <div class="mock-week"><i style="--h:82%"></i><i style="--h:80%"></i><i style="--h:85%"></i><i style="--h:79%" class="today"></i><i style="--h:6%"></i></div>
             </div>
+          </a>
+          <div class="demo-body">
+            <p class="demo-tag">Registro horario · desde 900 €</p>
+            <h3>Fichajes, vacaciones y permisos</h3>
+            <p>Entra como empleada para fichar y pedir días, o como responsable para aprobarlos, ver el calendario del equipo y descargar el informe para la Inspección de Trabajo.</p>
+            <a class="btn btn-primary" href="demo/registro-horario/">Probar esta demo <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-        <span class="demo-preview-cta">Abrir la demo <span aria-hidden="true">→</span></span>
-      </a>
+        </article>
+
+        <article class="demo-card">
+          <a class="demo-preview" href="demo/reservas/" tabindex="-1" aria-hidden="true">
+            <div class="browser browser-warm">
+              <div class="browser-bar"><i></i><i></i><i></i><span>ondina · agenda del centro</span></div>
+              <div class="browser-body warm-body">
+                <div class="warm-head"><b></b><span class="warm-title">Miércoles, 16</span><span class="warm-tabs"><i class="on"></i><i></i><i></i></span></div>
+                <div class="warm-agenda">
+                  <div class="warm-col">
+                    <span class="wa" style="--c:#c8643b;--t:4%;--h:22%"><b>09:00</b>Diego H.</span>
+                    <span class="wa" style="--c:#4f7a63;--t:30%;--h:17%"><b>11:00</b>Marta O.</span>
+                    <span class="wa" style="--c:#7c6aa6;--t:66%;--h:20%"><b>16:00</b>Laura P.</span>
+                  </div>
+                  <div class="warm-col">
+                    <span class="wa" style="--c:#4f7a63;--t:12%;--h:17%"><b>10:00</b>Rubén A.</span>
+                    <span class="wa is-new" style="--c:#4f7a63;--t:38%;--h:17%"><b>12:45 · Nueva</b>Carmen L.</span>
+                    <span class="wa" style="--c:#b7862a;--t:70%;--h:12%"><b>16:45</b>Cristina B.</span>
+                  </div>
+                  <div class="warm-col">
+                    <span class="wa" style="--c:#3f7f8c;--t:18%;--h:20%"><b>10:00</b>Alicia V.</span>
+                    <span class="wa" style="--c:#7c6aa6;--t:44%;--h:19%"><b>13:00</b>Miguel L.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="demo-body">
+            <p class="demo-tag">Reservas y citas online · desde 1.300 €</p>
+            <h3>Reservas, agenda y recordatorios</h3>
+            <p>Reserva una cita como lo haría un cliente desde tu web y mira cómo aparece al momento en la agenda del negocio, con su ficha y sus recordatorios automáticos.</p>
+            <a class="btn btn-primary" href="demo/reservas/">Probar esta demo <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="demo-note">Empresas y datos ficticios · Funcionan en el móvil · Lo que hagas se queda en tu navegador</p>
     </div>
   </section>
 
@@ -320,6 +355,7 @@
           <h3>Reservas y citas online</h3>
           <p class="price">desde 1.300 €<span>≈ 52 h</span></p>
           <p>Calendario de disponibilidad, reservas desde tu web, recordatorios automáticos por email y un panel para gestionar la agenda. Sin comisiones por reserva.</p>
+          <a class="price-demo" href="demo/reservas/">Probar la demo en vivo <span aria-hidden="true">→</span></a>
         </article>
 
         <article class="price-card">
