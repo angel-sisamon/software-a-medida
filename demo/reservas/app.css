@@ -509,3 +509,20 @@ label.check input { width: 18px; height: 18px; margin-top: 2px; accent-color: va
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
+
+/* ---------- Botón de WhatsApp ---------- */
+.wa-fab {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 55;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 56px; height: 56px; border-radius: 99px; background: #25d366; color: #fff; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .22); transition: transform .15s ease, background .15s ease;
+}
+.wa-fab:hover { background: #1ebe5b; transform: translateY(-2px); }
+.wa-fab svg { width: 28px; height: 28px; fill: currentColor; flex: none; }
+.wa-fab-label { display: none; font-weight: 650; font-size: .95rem; white-space: nowrap; }
+@media (min-width: 901px) {
+  .wa-fab { right: 24px; bottom: 24px; width: auto; padding: 0 20px 0 16px; }
+  .wa-fab-label { display: inline; }
+}
+.toasts { bottom: 86px; }
+@media print { .wa-fab { display: none; } }

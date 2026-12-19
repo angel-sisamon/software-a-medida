@@ -282,6 +282,7 @@
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset();
+      if (window.sisaEvento) window.sisaEvento('formulario-enviado');
       setStatus('¡Gracias! He recibido tu mensaje y te respondo en menos de 24 horas laborables.', 'ok');
     } catch (err) {
       setStatus('No se ha podido enviar. Prueba de nuevo o escríbeme directamente por email.', 'error');
